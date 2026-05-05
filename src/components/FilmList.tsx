@@ -3,9 +3,11 @@ import FilmCard from "./FilmCard";
 
 interface FilmListProps {
   films: Film[];
+  onDelete: (id: number) => void;
+  onUpdate: (id: number, title: string, body: string) => void;
 }
 
-function FilmList({ films }: FilmListProps) {
+function FilmList({ films, onDelete, onUpdate }: FilmListProps) {
   if (films.length === 0) {
     return <p>No movies found</p>;
   }
@@ -13,7 +15,12 @@ function FilmList({ films }: FilmListProps) {
   return (
     <div>
       {films.map((film) => (
-        <FilmCard key={film.id} film={film} />
+        <FilmCard
+          key={film.id}
+          film={film}
+          onDelete={onDelete}
+          onUpdate={onUpdate}
+        />
       ))}
     </div>
   );
